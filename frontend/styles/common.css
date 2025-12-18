@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: Museo-Sans-Cyrl;
+    src: url("../static/fonts/Museo-Sans-Cyrl-500.ttf");
+}
+@font-face {
+    font-family: Museo-Sans-Cyrl;
+    src: url("../static/fonts/Museo-Sans-Cyrl-700.ttf");
+    font-weight: bold;
+}
+
+body {
+    font-family: Museo-Sans-Cyrl, sans-serif;
+    color: #333;
+}
+
+a {
+    color: #6933DC;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.header {
+    padding: 42px 0 40px 0;
+    border-bottom: 1px solid #DCDCF3;
+}
+
+.common-title, .big-title  {
+    font-size: 48px;
+    font-weight: bold;
+    line-height: normal;
+}
+
+.big-title {
+    font-size: 54px;
+}
+
+.common-title span, .big-title span {
+    color: #6933DC;
+}
+
+.button {
+    padding: 14px 35px;
+    border-radius: 6px;
+    background: #6933DC;
+    color: #FFF;
+    font-size: 17px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: .4s;
+    text-decoration: none;
+}
+
+a.button {
+    display: inline-block;
+}
+
+.button:hover {
+    background: #32098a;
+}
+
+.button:disabled {
+    background: #e2dfe7;
+    cursor: not-allowed;
+}
+
+.button-transparent {
+    background: transparent;
+    color: #6933DC;
+    border: 1px solid #6933DC;
+}
+
+.button-transparent:hover {
+    background: #6933DC;
+    color: #fff;
+}
+
+.button-transparent:disabled {
+    background: transparent;
+    color: #e2dfe7;
+    border: 1px solid #e2dfe7;
+    cursor: not-allowed;
+}
+
+.footer {
+    color: #DCDCF3;
+    text-align: center;
+    font-size: 13px;
+    padding-bottom: 40px;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+}
+
+.profile-picture {
+    margin-right: 5px;
+}
+
+.profile-user {
+    font-size: 18px;
+    line-height: 18px;
+}
+
+.profile-logout {
+    font-size: 12px;
+    line-height: 12px;
+}

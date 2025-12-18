@@ -1,0 +1,36 @@
+/*-------------------------------------------------------------------------------------*/
+.main {
+    padding-top: 190px;
+    padding-bottom: 231px;
+}
+
+.main .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.main-content {
+    max-width: 588px;
+}
+
+.main-title {
+    font-size: 54px;
+    font-weight: bold;
+    line-height: normal;
+}
+
+.main-title span {
+    color: #6933DC;
+}
+
+.main-description {
+    margin-top: 40px;
+    font-size: 20px;
+    line-height: normal;
+    max-width: 486px;
+}
+
+.main-button {
+    margin-top: 60px;
+}
