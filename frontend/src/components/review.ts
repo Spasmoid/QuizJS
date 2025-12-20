@@ -6,9 +6,10 @@
 // import {DefaultResponseType} from "../types/default-response.type";
 // import {TestResultType} from "../types/test-result.type";
 // import {PassTestResponseType} from "../types/pass-test-response.type";
+// import {QuizType} from "../types/quiz.type";
 //
 // export class Review {
-//     results: PassTestResponseType | null;
+//     results: QuizType | null;
 //     testId: string | null;
 //     userInfo: UserInfoType | null;
 //
@@ -27,13 +28,13 @@
 //     async init() {
 //         if (this.testId && this.userInfo) {
 //             try {
-//                 const result: DefaultResponseType | PassTestResponseType = await CustomHttp.request(config.host + '/tests/' + this.testId + '/result/details?userId=' + this.userInfo.userId);
+//                 const result: DefaultResponseType | QuizType = await CustomHttp.request(config.host + '/tests/' + this.testId + '/result/details?userId=' + this.userInfo.userId);
 //                 if (result) {
 //                     if ((result as DefaultResponseType).error !== undefined) {
 //                         throw new Error((result as DefaultResponseType).message);
 //                     }
 //
-//                     this.results = (result as TestResultType).test;
+//                     this.results = result.test;
 //                     this.userAnswers = this.results.questions.map(item => {
 //                         return item.answers.find(item => item.hasOwnProperty('correct'));
 //                     });
