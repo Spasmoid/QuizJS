@@ -6,9 +6,10 @@
 // import {DefaultResponseType} from "../types/default-response.type";
 // import {TestResultType} from "../types/test-result.type";
 // import {PassTestResponseType} from "../types/pass-test-response.type";
-// import {QuizType} from "../types/quiz.type";
+// import {QuizQuestionType, QuizType} from "../types/quiz.type";
 //
 // export class Review {
+//     userAnswers: QuizQuestionType | undefined;
 //     results: QuizType | null;
 //     testId: string | null;
 //     userInfo: UserInfoType | null;
@@ -16,7 +17,7 @@
 //     constructor() {
 //         UrlManager.checkUserData();
 //
-//         this.userAnswers = null;
+//         this.userAnswers = undefined;
 //         this.userData = null;
 //         this.results = null;
 //         this.testId = sessionStorage.getItem('id');
@@ -34,10 +35,12 @@
 //                         throw new Error((result as DefaultResponseType).message);
 //                     }
 //
-//                     this.results = result.test;
-//                     this.userAnswers = this.results.questions.map(item => {
-//                         return item.answers.find(item => item.hasOwnProperty('correct'));
-//                     });
+//                     if ('test' in result) {
+//                         this.results = result.test as QuizType;
+//                         this.userAnswers = this.results.questions.map(item => {
+//                             return item.answers.find(item => item.hasOwnProperty('correct'));
+//                         });
+//                     }
 //
 //                     this.showQuiz();
 //                 }
