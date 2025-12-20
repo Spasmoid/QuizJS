@@ -1,7 +1,7 @@
 {
   "name": "js-quiz",
   "version": "1.0.0",
-  "main": "src/components/form.js",
+  "main": "src/components/form.ts",
   "scripts": {
     "start": "http-server -p 9000 --fallback index.html ./dist",
     "build": "webpack",

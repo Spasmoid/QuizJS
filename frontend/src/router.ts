@@ -1,12 +1,22 @@
-import {Form} from "./components/form.js";
-import {Choice} from "./components/choice.js";
-import {Test} from "./components/test.js";
-import {Result} from "./components/result.js";
-import {Review} from "./components/review.js";
-import {Auth} from "./services/auth.js";
-import {access} from "@babel/core/lib/config/validation/option-assertions";
+import {Form} from "./components/form";
+import {Choice} from "./components/choice";
+import {Test} from "./components/test";
+import {Result} from "./components/result";
+import {Review} from "./components/review";
+import {Auth} from "./services/auth";
+import {RouteType} from "./types/route.type";
+import {UserInfoType} from "./types/user-info.type";
+// import {access} from "@babel/core/lib/config/validation/option-assertions";
 
 export class Router {
+    readonly contentElement: HTMLElement | null;
+    readonly styleElement: HTMLElement | null;
+    readonly titleElement: HTMLElement | null;
+    readonly profileElement: HTMLElement | null;
+    readonly profileFullNameElement: HTMLElement | null;
+
+    private routes: RouteType[];
+
     constructor() {
 
         this.contentElement = document.getElementById('content');
@@ -19,16 +29,16 @@ export class Router {
             {
                 route: '#/',
                 title: 'Главная',
-                template: 'templates/index.html',
-                styles: 'styles/index.css',
+                template: '/templates/index.html',
+                styles: '/styles/index.css',
                 load: () => {
                 }
             },
             {
                 route: '#/signup',
                 title: 'Регистрация',
-                template: 'templates/signup.html',
-                styles: 'styles/form.css',
+                template: '/templates/signup.html',
+                styles: '/styles/form.css',
                 load: () => {
                     new Form('signup');
                 }
@@ -36,8 +46,8 @@ export class Router {
             {
                 route: '#/login',
                 title: 'Вход в систему',
-                template: 'templates/login.html',
-                styles: 'styles/form.css',
+                template: '/templates/login.html',
+                styles: '/styles/form.css',
                 load: () => {
                     new Form('login');
                 }
@@ -45,8 +55,8 @@ export class Router {
             {
                 route: '#/choice',
                 title: 'Выбор теста',
-                template: 'templates/choice.html',
-                styles: 'styles/choice.css',
+                template: '/templates/choice.html',
+                styles: '/styles/choice.css',
                 load: () => {
                     new Choice();
                 }
@@ -54,8 +64,8 @@ export class Router {
             {
                 route: '#/test',
                 title: 'Прохождение теста',
-                template: 'templates/test.html',
-                styles: 'styles/test.css',
+                template: '/templates/test.html',
+                styles: '/styles/test.css',
                 load: () => {
                     new Test();
                 }
@@ -63,8 +73,8 @@ export class Router {
             {
                 route: '#/result',
                 title: 'Результаты теста',
-                template: 'templates/result.html',
-                styles: 'styles/result.css',
+                template: '/templates/result.html',
+                styles: '/styles/result.css',
                 load: () => {
                     new Result();
                 }
@@ -72,8 +82,8 @@ export class Router {
             {
                 route: '#/review',
                 title: 'Проверка теста',
-                template: 'templates/review.html',
-                styles: 'styles/review.css',
+                template: '/templates/review.html',
+                styles: '/styles/review.css',
                 load: () => {
                     new Review();
                 }
@@ -81,16 +91,18 @@ export class Router {
         ];
     }
 
-    async openRoute() {
+    public async openRoute(): Promise<void> {
 
-        const urlRoute = window.location.hash;
+        const urlRoute: string = window.location.hash;
         if (urlRoute === '#/logout') {
-            await Auth.logout();
-            window.location.href = '#/';
-            return;
+            const result: boolean = await Auth.logout();
+            if (result) {
+                window.location.href = '#/';
+                return;
+            }
         }
 
-        const newRoute = this.routes.find(item => {
+        const newRoute: RouteType | undefined = this.routes.find(item => {
             return item.route === urlRoute;
         });
 
@@ -99,12 +111,20 @@ export class Router {
             return;
         }
 
+        if (!this.contentElement || !this.styleElement || !this.titleElement || !this.profileElement || !this.profileFullNameElement) {
+            if (urlRoute === '#/') {
+                return;
+            }
+            window.location.href = '#/';
+            return;
+        }
+
         this.contentElement.innerHTML = await fetch(newRoute.template).then(response => response.text());
         this.styleElement.setAttribute('href', newRoute.styles);
         this.titleElement.innerText = newRoute.title;
 
-        const userInfo = Auth.getUserInfo();
-        const accessToken = localStorage.getItem(Auth.accessTokenKey);
+        const userInfo: UserInfoType | null = Auth.getUserInfo();
+        const accessToken: string | null = localStorage.getItem(Auth.accessTokenKey);
 
         if (userInfo && accessToken) {
             this.profileElement.style.display = 'flex';
