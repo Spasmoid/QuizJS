@@ -18,7 +18,7 @@ export class Test {
     private optionsElement: HTMLElement | null;
     private quiz: QuizType | null;
     private currentQuestionIndex: number;
-    private userResult: UserResultType[];
+    readonly userResult: UserResultType[];
     readonly testId: string | null;
     private interval: number;
 

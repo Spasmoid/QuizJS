@@ -29,16 +29,16 @@ export class Router {
             {
                 route: '#/',
                 title: 'Главная',
-                template: 'templates/index.html',
-                styles: 'styles/index.css',
+                template: '/templates/index.html',
+                styles: '/styles/index.css',
                 load: () => {
                 }
             },
             {
                 route: '#/signup',
                 title: 'Регистрация',
-                template: 'templates/signup.html',
-                styles: 'styles/form.css',
+                template: '/templates/signup.html',
+                styles: '/styles/form.css',
                 load: () => {
                     new Form('signup');
                 }
@@ -46,8 +46,8 @@ export class Router {
             {
                 route: '#/login',
                 title: 'Вход в систему',
-                template: 'templates/login.html',
-                styles: 'styles/form.css',
+                template: '/templates/login.html',
+                styles: '/styles/form.css',
                 load: () => {
                     new Form('login');
                 }
@@ -55,8 +55,8 @@ export class Router {
             {
                 route: '#/choice',
                 title: 'Выбор теста',
-                template: 'templates/choice.html',
-                styles: 'styles/choice.css',
+                template: '/templates/choice.html',
+                styles: '/styles/choice.css',
                 load: () => {
                     new Choice();
                 }
@@ -64,8 +64,8 @@ export class Router {
             {
                 route: '#/test',
                 title: 'Прохождение теста',
-                template: 'templates/test.html',
-                styles: 'styles/test.css',
+                template: '/templates/test.html',
+                styles: '/styles/test.css',
                 load: () => {
                     new Test();
                 }
@@ -73,8 +73,8 @@ export class Router {
             {
                 route: '#/result',
                 title: 'Результаты теста',
-                template: 'templates/result.html',
-                styles: 'styles/result.css',
+                template: '/templates/result.html',
+                styles: '/styles/result.css',
                 load: () => {
                     new Result();
                 }
@@ -82,8 +82,8 @@ export class Router {
             {
                 route: '#/review',
                 title: 'Проверка теста',
-                template: 'templates/review.html',
-                styles: 'styles/review.css',
+                template: '/templates/review.html',
+                styles: '/styles/review.css',
                 load: () => {
                     new Review();
                 }

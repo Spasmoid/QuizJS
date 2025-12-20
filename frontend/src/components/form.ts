@@ -144,6 +144,7 @@ export class Form {
                     }
                 } catch (error) {
                     console.log(error);
+                    return;
                 }
             }
             try {

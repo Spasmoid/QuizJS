@@ -1,4 +1,4 @@
-import config from "../../config/config.js";
+import config from "../../config/config";
 import {UserInfoType} from "../types/user-info.type";
 import {RefreshResponseType} from "../types/refresh-response.type";
 import {LogoutResponseType} from "../types/logout-response.type";
